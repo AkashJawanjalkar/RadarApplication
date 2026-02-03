@@ -1,0 +1,163 @@
+{
+  "customerUserGroups": [
+    {
+      "groupId": "CUG001",
+      "groupName": "Finance Team",
+      "description": "Finance users group",
+      "active": true
+    },
+    {
+      "groupId": "CUG002",
+      "groupName": "Admin Team",
+      "description": "Admin users group",
+      "active": false
+    },
+    {
+      "groupId": "CUG003",
+      "groupName": "HR Team",
+      "description": "Human Resources users group",
+      "active": true
+    },
+    {
+      "groupId": "CUG004",
+      "groupName": "IT Support",
+      "description": "IT Support users group",
+      "active": true
+    },
+    {
+      "groupId": "CUG005",
+      "groupName": "Sales Team",
+      "description": "Sales users group",
+      "active": false
+    },
+    {
+      "groupId": "CUG006",
+      "groupName": "Marketing Team",
+      "description": "Marketing users group",
+      "active": true
+    }
+  ],
+  "maintainParameters": [
+    {
+    "title": "Maintain Customer User Groups",
+    "name": "ABC",
+    "id": "Mcu001"
+  },
+    {
+    "title": "Maintain Customer User Groups",
+    "name": "DEF",
+    "id": "Mcu002"
+  },
+    {
+    "title": "Maintain Customer User Groups",
+    "name": "GHI",
+    "id": "Mcu003"
+  },
+    {
+    "title": "Maintain Customer User Groups",
+    "name": "JKL",
+    "id": "Mcu004"
+  }
+  ],
+"excludeSynchUserRole": [
+    {
+      "id": "USR001",
+      "demo": "User",
+      "name": "John Doe",
+      "description": "Finance User"
+    },
+    {
+      "id": "ROL002",
+      "demo": "Role",
+      "name": "Admin Role",
+      "description": "Administrator Role"
+    }
+  ],
+  "MaintainReasonCodes": [  
+    {
+      "code": "RC001",
+      "description": "Initial Setup",
+      "additionalInfo": "Initial setup of user groups",
+      "remarks": "No remarks"
+    },
+    {
+      "code": "RC002",
+      "description": "Periodic Review",
+      "additionalInfo": "Quarterly review of user groups",
+      "remarks": "Reviewed by admin"
+    },
+    {
+      "code": "RC003",
+      "description": "User Request",
+      "additionalInfo": "Request from user to modify group",
+      "remarks": "Approved by manager"
+    },
+    {
+      "code": "RC004",
+      "description": "System Update",
+      "additionalInfo": "Update due to system changes",
+      "remarks": "No impact on users"
+    },
+    {
+      "code": "RC005",
+      "description": "Security Audit",
+      "additionalInfo": "Changes after security audit",
+      "remarks": "Compliant with policies"
+    }
+  ],
+  "maintainRuleBook":[
+    {
+      "ruleId": "RB001",
+      "ruleName": "Access Control",
+      "description": "Rules for access control",
+      "active": true
+    },
+    {
+      "ruleId": "RB002",
+      "ruleName": "Data Privacy",
+      "description": "Rules for data privacy",
+      "active": true
+    },
+    {
+      "ruleId": "RB003",
+      "ruleName": "User Management",
+      "description": "Rules for user management",
+      "active": false
+    },
+    {
+      "ruleId": "RB004",
+      "ruleName": "Audit Logging",
+      "description": "Rules for audit logging",
+      "active": true
+    }
+  ],
+  "maintainBusinessProcess":[
+    {
+      "processId": "BP001",
+      "processName": "Onboarding",
+      "description": "User onboarding process",
+      "active": true
+    },
+    {
+      "processId": "BP002",
+      "processName": "Offboarding",
+      "description": "User offboarding process",
+      "active": true
+    },
+    {
+      "processId": "BP003",
+      "processName": "Role Assignment",
+      "description": "Process for assigning roles",
+      "active": false
+    },
+    {
+      "processId": "BP004",
+      "processName": "Access Review",
+      "description": "Periodic access review process",
+      "active": true
+    }
+  ]
+
+
+
+}

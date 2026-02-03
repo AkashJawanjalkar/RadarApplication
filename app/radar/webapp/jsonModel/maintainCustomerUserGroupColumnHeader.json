@@ -1,0 +1,171 @@
+{
+  "CustomerUserGroupTable": {
+    "header": "Customer User Group",
+    "columns": [
+      {
+        "header": "Customer User Group ID",
+        "path": "groupId",
+        "type": "text",
+        "size": "30rem"
+      },
+      {
+        "header": "Customer User Group Name",
+        "path": "groupName",
+        "type": "text",
+        "size": "20rem"
+      },
+      {
+        "header": "Status",
+        "path": "active",
+        "type": "text",
+        "size": "18rem"
+      },
+      {
+        "header": "Description",
+        "path": "description",
+        "type": "text",
+        "size": "18rem"
+      }
+    ]
+  },
+  "MaintainParametersTable": {
+    "header": "Maintain Parameters",
+    "columns": [
+      {
+        "header": "ID",
+        "path": "id",
+        "type": "text",
+        "size": "10rem"
+      },
+      {
+        "header": "Name",
+        "path": "name",
+        "type": "text",
+        "size": "20rem"
+      },
+      {
+        "header": "Title",
+        "path": "title",
+        "type": "text",
+        "size": "30rem"
+      }
+    ]
+  },
+  "ExcludeSynchUserRoleTableHeadersmodel": {
+    "header": "Exclude Synch (User/Role)",
+  "columns": [
+    {
+      "header": "ID",
+      "path": "id",
+      "type": "text",
+      "size": "10rem"
+    },
+    {
+      "header": "Demo",
+      "path": "demo",
+      "type": "text",
+      "size": "20rem"
+    },
+    {
+      "header": "Name",
+      "path": "name",
+      "type": "text",
+      "size": "30rem"
+    },
+    {
+      "header": "Description",
+      "path": "description",
+      "type": "text",
+      "size": "30rem"
+    }
+  ]
+ },
+ "MaintainReasonCodesTable": {
+    "header": "Maintain Reason Codes",
+  "columns": [
+    {
+      "header": "Code",
+      "path": "code",
+      "type": "text",
+      "size": "10rem"
+    },
+    {
+      "header": "Description",
+      "path": "description",
+      "type": "text",
+      "size": "20rem"
+    },
+    {
+      "header": "Additional Info",
+      "path": "additionalInfo",
+      "type": "text",
+      "size": "20rem"
+    },
+    {
+
+      "header": "Remarks",
+      "path": "remarks",
+      "type": "text",
+      "size": "20rem"
+    }
+  ]
+ },
+ "maintainRuleBookHeader": {
+    "header": "Maintain Rule Book",
+  "columns": [
+    {
+      "header": "Rule ID",
+      "path": "ruleId",
+      "type": "text",
+      "size": "15rem"
+    },
+    {
+      "header": "Rule Name",
+      "path": "ruleName",
+      "type": "text",
+      "size": "25rem"
+    },
+    {
+      "header": "Description",
+      "path": "description",
+      "type": "text",
+      "size": "30rem"
+    },
+    {
+      "header": "Status",
+      "path": "active",
+      "type": "text",
+      "size": "15rem"
+    }
+  ]
+ },
+ "MaintainBusinessProcessTableHeaders": {
+    "header": "Maintain Business Process",
+  "columns": [
+    {
+      "header": "Process ID",
+      "path": "processId",
+      "type": "text",
+      "size": "15rem"
+    },
+    {
+      "header": "Process Name",
+      "path": "processName",
+      "type": "text",
+      "size": "25rem"
+    },
+    {
+      "header": "Description",
+      "path": "description",
+      "type": "text",
+      "size": "30rem"
+    },
+    {
+      "header": "Status",
+      "path": "active",
+      "type": "text",
+      "size": "15rem"
+    }
+  ]
+ }
+}

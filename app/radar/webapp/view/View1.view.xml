@@ -1,0 +1,672 @@
+<mvc:View
+    controllerName="radar.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    height="100%"
+    xmlns:table="sap.ui.table"
+>
+    <Page
+        id="page"
+        title="Radar Application"
+    >
+        <content>
+            <HBox
+                width="100%"
+                height="100%"
+            >
+                <tnt:SideNavigation
+                    id="sideNavigation"
+                    expanded="true"
+                    itemSelect="onItemSelect"
+                >
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem
+                            text="Work Inbox"
+                            icon="sap-icon://inbox"
+                            selectable="false"
+                            expanded="false"
+                        >
+                            <tnt:NavigationListItem
+                                text="My Request"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Approval Corner"
+                                icon="sap-icon://edit"
+                            />
+                        </tnt:NavigationListItem>
+
+                        <tnt:NavigationListItem
+                            text="Initial Configuration"
+                            icon="sap-icon://settings"
+                            selectable="false"
+                            expanded="false"
+                        >
+                            <tnt:NavigationListItem
+                                text="Maintain Parameters"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Maintain Custom User Groups"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Exclude Synch (User/Role)"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Maintain Reason Codes"
+                                icon="sap-icon://edit"
+                            />
+                        </tnt:NavigationListItem>
+
+                        <tnt:NavigationListItem
+                            text="Application Configuration"
+                            icon="sap-icon://action-settings"
+                            selectable="false"
+                            expanded="false"
+                        >
+                            <tnt:NavigationListItem
+                                text="Maintain Rule Book"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Maintain Business Process &amp; Subprocess"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="T-Codes Transactions Group Mapping"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Risk-Transactions Group Mapping"
+                                icon="sap-icon://edit"
+                            />
+                            <tnt:NavigationListItem
+                                text="Role Level Risk Mapping"
+                                icon="sap-icon://edit"
+                            />
+                        </tnt:NavigationListItem>
+
+                        <tnt:NavigationListItem
+                            text="Workflow Configuration"
+                            icon="sap-icon://workflow-tasks"
+                            expanded="false"
+                        />
+
+                        <tnt:NavigationListItem
+                            text="Mitigation Controls"
+                            icon="sap-icon://shield"
+                            expanded="false"
+                        />
+                    </tnt:NavigationList>
+                </tnt:SideNavigation>
+
+                <VBox
+                    id="contentArea"
+                    width="100%"
+                    class="sapUiContentPadding"
+                   
+                >
+                    <Panel>
+                        <Text
+                            id="pageTitle"
+                            class="sapUiSmallMargin sapUiTinyMarginTopBottom sapUiTitle sapUiTitleH6"
+                          
+                        />
+
+                        <VBox
+                            id="Table01"
+                            visible="false"
+                            width="100%"
+                            class="sapUiContentPadding"
+                        >
+                            <OverflowToolbar
+                                id="toolbar"
+                                design="Transparent"
+                                visible="true"
+                            >
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                            <table:Table
+                                id="demoGridTable"
+                                rows="{demoDataModel>/demoData}"
+                                visibleRowCount="15"
+                                selectionMode="MultiToggle"
+                                width="100%"
+                                enableColumnReordering="true"
+                                visible="true"
+                            >
+                                <table:columns>
+                                    <table:Column
+                                        width="8rem"
+                                        sortProperty="ID"
+                                        filterProperty="ID"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="ID" />
+                                        <table:template>
+                                            <Text text="{demoDataModel>ID}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="15rem"
+                                        sortProperty="Name"
+                                        filterProperty="Name"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Name" />
+                                        <table:template>
+                                            <Text text="{demoDataModel>Name}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Status"
+                                        filterProperty="Status"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Status" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Status}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Contact"
+                                        filterProperty="Contact"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Contact" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Contact}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Email"
+                                        filterProperty="Email"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Email" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Email}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Address"
+                                        filterProperty="Address"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Address" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Address}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+                            </table:Table>
+                        </VBox>
+
+                        <VBox
+                            id="Table02"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar
+                                id="toolbarApprovalCorner"
+                                design="Transparent"
+                                visible="true"
+                            >
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                            <table:Table
+                                id="demoGridTableApprovalCorner"
+                                rows="{demoDataModel>/approvalData}"
+                                visibleRowCount="15"
+                                selectionMode="MultiToggle"
+                                width="100%"
+                                enableColumnReordering="true"
+                                visible="true"
+                            >
+                                <table:columns>
+                                    <table:Column
+                                        width="8rem"
+                                        sortProperty="ID"
+                                        filterProperty="ID"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="ID" />
+                                        <table:template>
+                                            <Text text="{demoDataModel>ID}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="15rem"
+                                        sortProperty="Name"
+                                        filterProperty="Name"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Name" />
+                                        <table:template>
+                                            <Text text="{demoDataModel>Name}" />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Status"
+                                        filterProperty="Status"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Status" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Status}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Contact"
+                                        filterProperty="Contact"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Contact" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Contact}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Email"
+                                        filterProperty="Email"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Email" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Email}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                    <table:Column
+                                        width="12rem"
+                                        sortProperty="Address"
+                                        filterProperty="Address"
+                                        autoResizable="true"
+                                    >
+                                        <Label text="Address" />
+                                        <table:template>
+                                            <Text
+                                                text="{demoDataModel>Address}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+                            </table:Table>
+                        </VBox>
+
+                        <!-- Maintain Parameters -->
+                        <VBox
+                            id="Table04"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar
+                                id="maintainParametersToolbar"
+                                design="Transparent"
+                                visible="true"
+                            >
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                            <table:Table
+                                id="maintainParametersTable"
+                                rows="{maintainParametersModel>/maintainParameters}"
+                                visibleRowCount="15"
+                                selectionMode="MultiToggle"
+                                width="100%"
+                                enableColumnReordering="true"
+                                visible="true"
+                            >
+                                <table:columns>
+                                    <table:Column
+                                        width="8rem"
+                                        sortProperty="id"
+                                        filterProperty="id"
+                                        autoResizable="true"
+                                    >
+                                        <Label
+                                            text="{MaintainParametersTableHeadersmodel>/MaintainParametersTable/columns/0/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{maintainParametersModel>id}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="15rem"
+                                        sortProperty="Name"
+                                        filterProperty="Name"
+                                        autoResizable="true"
+                                    >
+                                        <Label
+                                            text="{MaintainParametersTableHeadersmodel>/MaintainParametersTable/columns/1/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{maintainParametersModel>name}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column
+                                        width="15rem"
+                                        sortProperty="title"
+                                        filterProperty="title"
+                                        autoResizable="true"
+                                    >
+                                        <Label
+                                            text="{MaintainParametersTableHeadersmodel>/MaintainParametersTable/columns/2/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{maintainParametersModel>title}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+                            </table:Table>
+                        </VBox>
+
+                        <!-- Initialconfigurationcontent  Maintain CustomerUSerGroup-->
+
+                        <VBox
+                            id="Table03"
+                            visible="false"
+                            width="100%"
+                            class="sapUiContentPadding"
+                        >
+                            <OverflowToolbar
+                                design="Transparent"
+                                visible="true"
+                            >
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                            <table:Table
+                                id="intialConfigTable"
+                                rows="{customerUserGroupModel>/customerUserGroups}"
+                                visibleRowCount="15"
+                                selectionMode="MultiToggle"
+                                width="100%"
+                            >
+                                <table:columns>
+                                    <table:Column>
+                                        <Label
+                                            text="{customerUserGroupTableHeaders>/CustomerUserGroupTable/columns/0/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{customerUserGroupModel>groupId}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <Label
+                                            text="{customerUserGroupTableHeaders>/CustomerUserGroupTable/columns/1/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{customerUserGroupModel>groupName}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <Label
+                                            text="{customerUserGroupTableHeaders>/CustomerUserGroupTable/columns/2/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{customerUserGroupModel>active}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+
+                                    <table:Column>
+                                        <Label
+                                            text="{customerUserGroupTableHeaders>/CustomerUserGroupTable/columns/3/header}"
+                                        />
+                                        <table:template>
+                                            <Text
+                                                text="{customerUserGroupModel>description}"
+                                            />
+                                        </table:template>
+                                    </table:Column>
+                                </table:columns>
+                            </table:Table>
+                        </VBox>
+
+                        <!-- Exclude Synch (User/Role)  here we want to create a dynamic table  -->
+
+                        <VBox
+                            id="Table05"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                          
+                           
+                        </VBox>
+
+
+
+                        <!-- // Maintain Reason Codes -->
+
+                         <VBox
+                            id="Table06"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                          
+                           
+                        </VBox>
+
+<!-- 
+                        // Maintain Rule Book  -->
+
+                         <VBox
+                            id="Table07"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                          
+                           
+                        </VBox>
+
+                        <VBox
+                            id="Table08"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                          
+                           
+                        </VBox>
+                    </Panel>
+                </VBox>
+            </HBox>
+        </content>
+    </Page>
+</mvc:View>
