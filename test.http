@@ -1,0 +1,28 @@
+###
+GET  http://localhost:4004/odata/v4/book/Books?$top=5 HTTP/1.1
+   
+   
+###     
+post  http://localhost:4004/odata/v4/book/Books HTTP/1.1
+Content-Type: application/json  
+
+{
+    "ID": 1,
+    "title": "New Book",
+    "author": "Author Name",
+    "price": 29.99,
+    "currency": "USD"
+}
+
+###
+GET  http://localhost:4004/odata/v4/book/RoleLevelRiskMapping HTTP/1.1
+
+###
+POST  http://localhost:4004/odata/v4/book/RoleLevelRiskMapping HTTP/1.1
+Content-Type: application/json  
+
+{
+    "RoleID": 2,
+    "RoleName": "  User",
+    "RiskLevel": "Category B"
+}

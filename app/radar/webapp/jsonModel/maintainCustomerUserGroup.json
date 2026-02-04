@@ -156,6 +156,32 @@
       "description": "Periodic access review process",
       "active": true
     }
+  ],
+  "tCodesTransactionsGroupMapping":[
+    {
+      "mappingId": "TC001",
+      "tCode": "FB50",
+      "transactionGroup": "Finance",
+      "description": "General Ledger Posting"
+    },
+    {
+      "mappingId": "TC002",
+      "tCode": "MM01",
+      "transactionGroup": "Materials Management",
+      "description": "Create Material"
+    },
+    {
+      "mappingId": "TC003",
+      "tCode": "VA01",
+      "transactionGroup": "Sales and Distribution",
+      "description": "Create Sales Order"
+    },
+    {
+      "mappingId": "TC004",
+      "tCode": "PA30",
+      "transactionGroup": "Human Resources",
+      "description": "Maintain HR Master Data"
+    }
   ]
 
 

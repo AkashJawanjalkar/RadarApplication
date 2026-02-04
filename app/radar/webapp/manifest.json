@@ -136,6 +136,26 @@
       "type": "sap.ui.model.json.JSONModel",
       "uri": "jsonModel/maintainCustomerUserGroupColumnHeader.json",
       "preload": true
+    },
+    "TCodesTransactionsGroupMappingTableHeadersmodel": {
+      "type": "sap.ui.model.json.JSONModel",
+      "uri": "jsonModel/maintainCustomerUserGroupColumnHeader.json",
+      "preload": true
+    },
+    "tCodesTransactionsGroupMappingModel": {
+      "type": "sap.ui.model.json.JSONModel",
+      "uri": "jsonModel/maintainCustomerUserGroup.json",
+      "preload": true
+    },
+    "bookheadermodel":{
+      "type": "sap.ui.model.json.JSONModel",
+      "uri": "jsonModel/maintainCustomerUserGroupColumnHeader.json",
+      "preload": true
+    },
+     "roleLevelRiskMappingHeaderModel":{
+      "type": "sap.ui.model.json.JSONModel",
+      "uri": "jsonModel/maintainCustomerUserGroupColumnHeader.json",
+      "preload": true
     }
     },
     "resources": {

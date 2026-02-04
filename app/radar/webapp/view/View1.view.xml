@@ -80,7 +80,7 @@
                                 icon="sap-icon://edit"
                             />
                             <tnt:NavigationListItem
-                                text="Risk-Transactions Group Mapping"
+                                text="Books"
                                 icon="sap-icon://edit"
                             />
                             <tnt:NavigationListItem
@@ -602,8 +602,8 @@
                            
                         </VBox>
 
-<!-- 
-                        // Maintain Rule Book  -->
+ 
+                      <!--  // Maintain Rule Book  -->
 
                          <VBox
                             id="Table07"
@@ -664,6 +664,101 @@
                           
                            
                         </VBox>
+
+
+                          <VBox
+                            id="Table09"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+
+                          
+                           
+                        </VBox>
+                        
+                        <!-- Role Level Risk Mapping -->
+                        <VBox
+                            id="Table10"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+                          
+                           
+                        </VBox>
+
+                        <!-- // End of Role Level Risk Mapping -->
+
+                         <VBox
+                            id="Table11"
+                            width="100%"
+                            class="sapUiContentPadding"
+                            visible="false"
+                        >
+                            <OverflowToolbar design="Transparent">
+                                <Button
+                                    text="New"
+                                    icon="sap-icon://add"
+                                    press="onNew"
+                                />
+                                <Button
+                                    text="Delete"
+                                    icon="sap-icon://delete"
+                                    press="onDelete"
+                                />
+                                <Button
+                                    text="Save"
+                                    icon="sap-icon://save"
+                                    type="Emphasized"
+                                    press="onSave"
+                                />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+                          
+                           
+                        </VBox>
+
+
+                       
                     </Panel>
                 </VBox>
             </HBox>

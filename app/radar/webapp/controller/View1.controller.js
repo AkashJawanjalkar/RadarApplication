@@ -15,7 +15,6 @@ sap.ui.define([
             });
             this.getView().setModel(oViewModel, "demoDataModel");
 
-            //this.createExcludeSynchUserRoleTable();
 
 
         },
@@ -34,6 +33,9 @@ sap.ui.define([
             this.byId("Table06").setVisible(false);
             this.byId("Table07").setVisible(false);
             this.byId("Table08").setVisible(false);
+            this.byId("Table09").setVisible(false);
+            this.byId("Table10").setVisible(false);
+            this.byId("Table11").setVisible(false);
 
             if (sText === "My Request") {
                 this.byId("Table01").setVisible(true);
@@ -66,15 +68,24 @@ sap.ui.define([
                 this.byId("Table06").setVisible(true);
                 this.onloadMaintainReasonCodes();
                 // this.createMaintainReasonCodesTable();
-            }if (sText === "Maintain Rule Book") {
+            } if (sText === "Maintain Rule Book") {
                 this.byId("Table07").setVisible(true);
                 this.onloadMaintainRuleBook();
 
-            }if (sText === "Maintain Business Process & Subprocess") {
-    console.log("Maintain Business Process selected");
-    this.byId("Table08").setVisible(true);
-    this.onloadMaintainBusinessProcess();
-}
+            } if (sText === "Maintain Business Process & Subprocess") {
+                console.log("Maintain Business Process selected");
+                this.byId("Table08").setVisible(true);
+                this.onloadMaintainBusinessProcess();
+            } if (sText === "T-Codes Transactions Group Mapping") {
+                this.byId("Table09").setVisible(true);
+                this.onloadMaintainTCodesTransactionsGroupMapping();
+            } if (sText === "Books") {
+                this.byId("Table10").setVisible(true);
+                this.onloadBooks();
+            }if( sText === "Role Level Risk Mapping") {
+                this.byId("Table11").setVisible(true);
+                this.onloadRoleLevelRiskMapping();
+            }
 
         },
 
@@ -164,10 +175,10 @@ sap.ui.define([
             const oDataModel = this.getView().getModel(mConfig.dataModelName);
             const oHeaderModel = this.getView().getModel(mConfig.headerModelName);
 
-            if (!oDataModel || !oHeaderModel) {
-                console.error("Model missing", mConfig);
-                return;
-            }
+            // if (!oDataModel || !oHeaderModel) {
+            //     console.error("Model missing", mConfig);
+            //     return;
+            // }
 
             const oHeaderConfig = oHeaderModel.getProperty(mConfig.headerPath);
             const aColumns = oHeaderConfig.columns;
@@ -192,11 +203,16 @@ sap.ui.define([
 
             // Dynamic columns
             aColumns.forEach(oCol => {
+
+                const sBinding = mConfig.dataModelName
+                    ? `${mConfig.dataModelName}>${oCol.path}`
+                    : oCol.path;
+
                 oTable.addColumn(
                     new sap.ui.table.Column({
                         label: new sap.m.Label({ text: oCol.header }),
                         template: new sap.m.Text({
-                            text: `{${mConfig.dataModelName}>${oCol.path}}`
+                            text: `{${sBinding}}`
                         }),
                         sortProperty: oCol.path,
                         filterProperty: oCol.path,
@@ -206,10 +222,12 @@ sap.ui.define([
             });
 
             // Bind rows
-            oTable.bindRows({
-                path: mConfig.dataPath,
-                model: mConfig.dataModelName
-            });
+            oTable.bindRows(
+                mConfig.dataModelName
+                    ? `${mConfig.dataModelName}>${mConfig.dataPath}`
+                    : mConfig.dataPath
+            );
+
 
             const oScroll = new sap.m.ScrollContainer({
                 height: "500px",
@@ -247,14 +265,14 @@ sap.ui.define([
             });
 
         },
-        
+
         onloadMaintainRuleBook: function () {
             const oDataModel = this.getOwnerComponent().getModel("maintainRuleBookModel");
-           
+
 
             const oHeaderModel = this.getOwnerComponent().getModel("MaintainRuleBookTableHeadersmodel");
 
-             if (!oDataModel || !oHeaderModel) {
+            if (!oDataModel || !oHeaderModel) {
                 console.error("Models missing", {
                     dataModel: !!oDataModel,
                     headerModel: !!oHeaderModel
@@ -262,7 +280,7 @@ sap.ui.define([
                 return;
             }
             this.getView().setModel(oHeaderModel, "MaintainRuleBookTableHeadersmodel");
-             this.getView().setModel(oDataModel, "maintainRuleBookModel");
+            this.getView().setModel(oDataModel, "maintainRuleBookModel");
 
             console.log("maintainRuleBookModel", oDataModel.getData());
 
@@ -298,8 +316,61 @@ sap.ui.define([
                 dataPath: "/maintainBusinessProcess"
             });
 
-        }
+        },
+        onloadMaintainTCodesTransactionsGroupMapping: function () {
+            const oDataModel = this.getOwnerComponent().getModel("tCodesTransactionsGroupMappingModel");
+            const oHeaderModel = this.getOwnerComponent().getModel("TCodesTransactionsGroupMappingTableHeadersmodel");
 
+            if (!oDataModel || !oHeaderModel) {
+                console.error("Models missing", {
+                    dataModel: !!oDataModel,
+                    headerModel: !!oHeaderModel
+                });
+                return;
+            }
+            this.getView().setModel(oDataModel, "tCodesTransactionsGroupMappingModel");
+            this.getView().setModel(oHeaderModel, "TCodesTransactionsGroupMappingTableHeadersmodel");
+
+            console.log("tCodesTransactionsGroupMappingModel", oDataModel.getData());
+
+            this.createDynamicUiTable({
+                containerId: "Table09",
+                dataModelName: "tCodesTransactionsGroupMappingModel",
+                headerModelName: "TCodesTransactionsGroupMappingTableHeadersmodel",
+                headerPath: "/TCodesTransactionsGroupMappingTableHeaders",
+                dataPath: "/tCodesTransactionsGroupMapping"
+            });
+
+        },
+
+        onloadBooks: function () {
+
+            const oHeaderModel = this.getOwnerComponent().getModel("bookheadermodel");
+
+            this.getView().setModel(oHeaderModel, "bookheadermodel");
+
+            this.createDynamicUiTable({
+                containerId: "Table10",
+                dataModelName: "",
+                headerModelName: "bookheadermodel",
+                headerPath: "/bookheader",
+                dataPath: "/Books"
+            });
+        },
+        onloadRoleLevelRiskMapping: function () {
+
+            const oHeaderModel = this.getOwnerComponent().getModel("roleLevelRiskMappingHeaderModel");
+
+            this.getView().setModel(oHeaderModel, "roleLevelRiskMappingHeaderModel");
+
+            this.createDynamicUiTable({
+                containerId: "Table11",
+                dataModelName: "",
+                headerModelName: "roleLevelRiskMappingHeaderModel",
+                headerPath: "/roleLevelRiskMappingHeader",
+                dataPath: "/RoleLevelRiskMapping"
+            });
+        }
 
 
 

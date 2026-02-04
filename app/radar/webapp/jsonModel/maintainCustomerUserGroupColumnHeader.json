@@ -167,5 +167,98 @@
       "size": "15rem"
     }
   ]
- }
+ },
+ "TCodesTransactionsGroupMappingTableHeaders": {
+    "header": "T-Codes Transactions Group Mapping",
+  "columns": [
+    {
+      "header": "Mapping ID",
+      "path": "mappingId",
+      "type": "text",
+      "size": "15rem"
+    },
+    {
+      "header": "T-Code",
+      "path": "tCode",
+      "type": "text",
+      "size": "20rem"
+    },
+    {
+      "header": "Transaction Group",
+      "path": "transactionGroup",
+      "type": "text",
+      "size": "25rem"
+    },
+    {
+      "header": "Description",
+      "path": "description",
+      "type": "text",
+      "size": "30rem"
+    }
+  ]
+ },
+ "bookheader": {
+    "header": "Books",
+  "columns": [
+    {
+      "header": "ID",
+      "path": "ID",
+      "type": "text",
+      "size": "10rem"
+    },
+    {
+      "header": "Title",
+      "path": "title",
+      "type": "text",
+      "size": "30rem"
+    },
+    {
+      "header": "Author",
+      "path": "author",
+      "type": "text",
+      "size": "25rem"
+    },
+    {
+      "header": "Price",
+      "path": "price",
+      "type": "text",
+      "size": "15rem"
+    },
+    {
+      "header": "Currency",
+      "path": "currency",
+      "type": "text",
+      "size": "10rem"
+    }
+  ]
+ },
+ "roleLevelRiskMappingHeader": {
+    "header": "Role-Level Risk Mapping",
+  "columns": [
+    {
+      "header": "Role ID",
+      "path": "RoleID",
+      "type": "text",
+      "size": "15rem"
+    },
+    {
+      "header": "Role Name",
+      "path": "RoleName",
+      "type": "text",
+      "size": "25rem"
+    },
+    {
+      "header": "Risk Level",
+      "path": "RiskLevel",
+      "type": "text",
+      "size": "20rem"
+    },
+    {
+      "header": "Description",
+      "path": "description",
+      "type": "text",
+      "size": "30rem"
+    } 
+  ]
+ }  
 }
